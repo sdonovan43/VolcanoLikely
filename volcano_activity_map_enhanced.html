@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_b26f762734c53a47444ad8bbfa1f7cac {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+     <div style="position: fixed; 
+                 bottom: 50px; left: 50px; width: 180px; height: 120px; 
+                 background-color: white; border:2px solid grey; z-index:9999; 
+                 font-size:14px; padding: 10px;">
+     <p><b>Volcano Activity</b></p>
+     <p><i class="fa fa-circle" style="color:red"></i> Hotspot Active</p>
+     <p><i class="fa fa-map-marker" style="color:darkred"></i> Very High Activity</p>
+     <p><i class="fa fa-map-marker" style="color:red"></i> High Activity</p>
+     <p><i class="fa fa-map-marker" style="color:orange"></i> Medium Activity</p>
+     </div>
+    
+    
+            <div class="folium-map" id="map_b26f762734c53a47444ad8bbfa1f7cac" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_b26f762734c53a47444ad8bbfa1f7cac = L.map(
+                "map_b26f762734c53a47444ad8bbfa1f7cac",
+                {
+                    center: [20.0, 0.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 2,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_f78f107c1e95d6092f95c2d4a8d8a1d6 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_f78f107c1e95d6092f95c2d4a8d8a1d6.addTo(map_b26f762734c53a47444ad8bbfa1f7cac);
+        
+    
+            var circle_marker_8a98a5199fea3a245010edf5af5a54e5 = L.circleMarker(
+                [37.748, 14.999],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 3}
+            ).addTo(map_b26f762734c53a47444ad8bbfa1f7cac);
+        
+    
+        var popup_a3aa3e1c7ecf35adc0a18da25a92bc84 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b999912b2e9b044be164cde44e080237 = $(`<div id="html_b999912b2e9b044be164cde44e080237" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px;">             <h3 style="margin: 0 0 5px 0; color: #333;">Mount Etna</h3>             <p style="margin: 2px 0;"><b>Region:</b> Italy</p>             <p style="margin: 2px 0;"><b>Status:</b> Highly Active</p>             <p style="margin: 2px 0;"><b>Activity:</b> Very High</p>             <p style="margin: 2px 0;"><b>Last Eruption:</b> 2021-2023</p>             <p style="margin: 2px 0; color: red;"><b>🔥 HOTSPOT ACTIVE</b></p>         </div>         </div>`)[0];
+                popup_a3aa3e1c7ecf35adc0a18da25a92bc84.setContent(html_b999912b2e9b044be164cde44e080237);
+            
+        
+
+        circle_marker_8a98a5199fea3a245010edf5af5a54e5.bindPopup(popup_a3aa3e1c7ecf35adc0a18da25a92bc84)
+        ;
+
+        
+    
+    
+            circle_marker_8a98a5199fea3a245010edf5af5a54e5.bindTooltip(
+                `<div>
+                     Mount Etna
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_98c9b5b2a3bf4661c4b057db8f583d8e = L.circleMarker(
+                [19.421, -155.287],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 3}
+            ).addTo(map_b26f762734c53a47444ad8bbfa1f7cac);
+        
+    
+        var popup_9770a64bc2ab9015f55d5a6d14d444fe = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4cd16d29bcb4d24bd85c966d572f10c4 = $(`<div id="html_4cd16d29bcb4d24bd85c966d572f10c4" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px;">             <h3 style="margin: 0 0 5px 0; color: #333;">Kilauea</h3>             <p style="margin: 2px 0;"><b>Region:</b> Hawaii</p>             <p style="margin: 2px 0;"><b>Status:</b> Highly Active</p>             <p style="margin: 2px 0;"><b>Activity:</b> Very High</p>             <p style="margin: 2px 0;"><b>Last Eruption:</b> 1983-2018</p>             <p style="margin: 2px 0; color: red;"><b>🔥 HOTSPOT ACTIVE</b></p>         </div>         </div>`)[0];
+                popup_9770a64bc2ab9015f55d5a6d14d444fe.setContent(html_4cd16d29bcb4d24bd85c966d572f10c4);
+            
+        
+
+        circle_marker_98c9b5b2a3bf4661c4b057db8f583d8e.bindPopup(popup_9770a64bc2ab9015f55d5a6d14d444fe)
+        ;
+
+        
+    
+    
+            circle_marker_98c9b5b2a3bf4661c4b057db8f583d8e.bindTooltip(
+                `<div>
+                     Kilauea
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4600305723f0f03f3ab99fd67da7b8c0 = L.circleMarker(
+                [-1.517, 29.497],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 3}
+            ).addTo(map_b26f762734c53a47444ad8bbfa1f7cac);
+        
+    
+        var popup_52eb42ed0edf2e30af7d67a594e71838 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fcb72a95ca41a772228800be7b1e847e = $(`<div id="html_fcb72a95ca41a772228800be7b1e847e" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px;">             <h3 style="margin: 0 0 5px 0; color: #333;">Nyiragongo</h3>             <p style="margin: 2px 0;"><b>Region:</b> Democratic Republic of Congo</p>             <p style="margin: 2px 0;"><b>Status:</b> Highly Active</p>             <p style="margin: 2px 0;"><b>Activity:</b> Very High</p>             <p style="margin: 2px 0;"><b>Last Eruption:</b> 2021</p>             <p style="margin: 2px 0; color: red;"><b>🔥 HOTSPOT ACTIVE</b></p>         </div>         </div>`)[0];
+                popup_52eb42ed0edf2e30af7d67a594e71838.setContent(html_fcb72a95ca41a772228800be7b1e847e);
+            
+        
+
+        circle_marker_4600305723f0f03f3ab99fd67da7b8c0.bindPopup(popup_52eb42ed0edf2e30af7d67a594e71838)
+        ;
+
+        
+    
+    
+            circle_marker_4600305723f0f03f3ab99fd67da7b8c0.bindTooltip(
+                `<div>
+                     Nyiragongo
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7342279df4010a90f66f4d5be647f19b = L.circleMarker(
+                [19.445, -98.67],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 3}
+            ).addTo(map_b26f762734c53a47444ad8bbfa1f7cac);
+        
+    
+        var popup_2ca58e4e9fa6e107b8f81538f1a51c5c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_af133f88065768a136e97f379407da0e = $(`<div id="html_af133f88065768a136e97f379407da0e" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px;">             <h3 style="margin: 0 0 5px 0; color: #333;">Popocatépetl</h3>             <p style="margin: 2px 0;"><b>Region:</b> Mexico</p>             <p style="margin: 2px 0;"><b>Status:</b> Highly Active</p>             <p style="margin: 2px 0;"><b>Activity:</b> High</p>             <p style="margin: 2px 0;"><b>Last Eruption:</b> 2021-2023</p>             <p style="margin: 2px 0; color: red;"><b>🔥 HOTSPOT ACTIVE</b></p>         </div>         </div>`)[0];
+                popup_2ca58e4e9fa6e107b8f81538f1a51c5c.setContent(html_af133f88065768a136e97f379407da0e);
+            
+        
+
+        circle_marker_7342279df4010a90f66f4d5be647f19b.bindPopup(popup_2ca58e4e9fa6e107b8f81538f1a51c5c)
+        ;
+
+        
+    
+    
+            circle_marker_7342279df4010a90f66f4d5be647f19b.bindTooltip(
+                `<div>
+                     Popocatépetl
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e369ec562b396a52e473af841958f6f8 = L.circleMarker(
+                [46.2, -122.186],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 3}
+            ).addTo(map_b26f762734c53a47444ad8bbfa1f7cac);
+        
+    
+        var popup_b6314052bf68b4c0c0666369d56e9164 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1685e5a945b9f89a504c9e57f25d3c8d = $(`<div id="html_1685e5a945b9f89a504c9e57f25d3c8d" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px;">             <h3 style="margin: 0 0 5px 0; color: #333;">Mount St. Helens</h3>             <p style="margin: 2px 0;"><b>Region:</b> USA</p>             <p style="margin: 2px 0;"><b>Status:</b> Highly Active</p>             <p style="margin: 2px 0;"><b>Activity:</b> High</p>             <p style="margin: 2px 0;"><b>Last Eruption:</b> 2008</p>             <p style="margin: 2px 0; color: red;"><b>🔥 HOTSPOT ACTIVE</b></p>         </div>         </div>`)[0];
+                popup_b6314052bf68b4c0c0666369d56e9164.setContent(html_1685e5a945b9f89a504c9e57f25d3c8d);
+            
+        
+
+        circle_marker_e369ec562b396a52e473af841958f6f8.bindPopup(popup_b6314052bf68b4c0c0666369d56e9164)
+        ;
+
+        
+    
+    
+            circle_marker_e369ec562b396a52e473af841958f6f8.bindTooltip(
+                `<div>
+                     Mount St. Helens
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6974bec623e14f36f18be683640906d0 = L.circleMarker(
+                [40.821, 14.422],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 3}
+            ).addTo(map_b26f762734c53a47444ad8bbfa1f7cac);
+        
+    
+        var popup_21a37d484252b5496f13813e810b850f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4828b439c34cee91f7c07de3d557fada = $(`<div id="html_4828b439c34cee91f7c07de3d557fada" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px;">             <h3 style="margin: 0 0 5px 0; color: #333;">Mount Vesuvius</h3>             <p style="margin: 2px 0;"><b>Region:</b> Italy</p>             <p style="margin: 2px 0;"><b>Status:</b> Highly Active</p>             <p style="margin: 2px 0;"><b>Activity:</b> High</p>             <p style="margin: 2px 0;"><b>Last Eruption:</b> 1944</p>             <p style="margin: 2px 0; color: red;"><b>🔥 HOTSPOT ACTIVE</b></p>         </div>         </div>`)[0];
+                popup_21a37d484252b5496f13813e810b850f.setContent(html_4828b439c34cee91f7c07de3d557fada);
+            
+        
+
+        circle_marker_6974bec623e14f36f18be683640906d0.bindPopup(popup_21a37d484252b5496f13813e810b850f)
+        ;
+
+        
+    
+    
+            circle_marker_6974bec623e14f36f18be683640906d0.bindTooltip(
+                `<div>
+                     Mount Vesuvius
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_07b3018e3f3617777911a4c06a48bd75 = L.marker(
+                [35.36, 138.727],
+                {
+}
+            ).addTo(map_b26f762734c53a47444ad8bbfa1f7cac);
+        
+    
+            var icon_3222b38bd2f9412a21dc684d666a1032 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "beige",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_264008c3bb36b9bfc0f9593715a5f3a9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_29c88590ef3996a6c341d46382cc201f = $(`<div id="html_29c88590ef3996a6c341d46382cc201f" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px;">             <h3 style="margin: 0 0 5px 0; color: #333;">Mount Fuji</h3>             <p style="margin: 2px 0;"><b>Region:</b> Japan</p>             <p style="margin: 2px 0;"><b>Status:</b> Active (Monitored)</p>             <p style="margin: 2px 0;"><b>Activity:</b> Low</p>             <p style="margin: 2px 0;"><b>Last Eruption:</b> 1707</p>                      </div>         </div>`)[0];
+                popup_264008c3bb36b9bfc0f9593715a5f3a9.setContent(html_29c88590ef3996a6c341d46382cc201f);
+            
+        
+
+        marker_07b3018e3f3617777911a4c06a48bd75.bindPopup(popup_264008c3bb36b9bfc0f9593715a5f3a9)
+        ;
+
+        
+    
+    
+            marker_07b3018e3f3617777911a4c06a48bd75.bindTooltip(
+                `<div>
+                     Mount Fuji
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_07b3018e3f3617777911a4c06a48bd75.setIcon(icon_3222b38bd2f9412a21dc684d666a1032);
+            
+</script>
+</html>
