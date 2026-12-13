@@ -1,0 +1,16 @@
+# --- Secrets (never commit) ---
+.env
+*.key
+*firms*key*
+
+# --- Python ---
+__pycache__/
+*.pyc
+
+# --- Generated map output ---
+volcano_activity_map.html
+volcano_activity_map_enhanced.html
+volcano_activity_map_live.html
+
+# --- Cached data ---
+data/
