@@ -93,15 +93,25 @@
 - **Authentication:** free MAP_KEY (see below); requests are rate-limited to ~1/sec
   per NASA's API terms.
 
-### 3. Basemap Tiles (CartoDB Positron)
+### 3. Basemap Tiles (Esri World Topo)
 
-- **Provider:** CARTO — free, keyless raster basemap (`basemaps.cartocdn.com`)
+- **Provider:** Esri — public raster basemap, no API key required
+  (`server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/...`)
 - **Why not OpenStreetMap tiles:** OSM's volunteer tile servers return
   **HTTP 403** for pages opened from local `file://` HTML, per their
   [tile usage policy](https://operations.osmfoundation.org/policies/tiles/),
   which leaves the map blank when the generated file is opened in a browser.
-- **Attribution (required):** © OpenStreetMap contributors © CARTO — carried
-  by the tile layer and repeated in the on-map legend.
+- **Why not CARTO:** CARTO's formerly keyless basemaps
+  (`basemaps.cartocdn.com/light_all/...`) now return **blank 1×1 placeholder
+  tiles** unless a (free) API key is appended as `?key=...` — see
+  <https://carto.com/basemaps/>. Esri World Topo remains keyless and serves
+  `file://` origins directly.
+- **Attribution (required):** Tiles © Esri — Sources: Esri, HERE, Garmin,
+  USGS, NPS, and others — carried by the tile layer and repeated in the
+  on-map legend.
+- **Usage note:** keyless Esri tiles are intended for light/personal use;
+  for heavier workloads obtain an Esri developer account or switch to a
+  keyed tile provider.
 
 ---
 
@@ -273,7 +283,7 @@ The script is designed to degrade gracefully rather than fail:
 ## Output
 
 - **`volcano_activity_map_live.html`** — self-contained interactive map:
-  - ~298 color-coded volcano markers (CartoDB Positron basemap)
+  - ~298 color-coded volcano markers (Esri World Topo basemap)
   - Per-volcano popups: name, region, type, GVP number, activity level,
     last eruption year, and FIRMS hotspot count
   - Hover tooltips and a fixed on-map legend
@@ -314,7 +324,9 @@ VolcanoLikely/
 - **Thermal detections:** NASA FIRMS (Fire Information for Resource Management
   System), near-real-time VIIRS products — data courtesy of NASA LANCE FIRMS.
   See <https://firms.modaps.eosdis.nasa.gov/> for terms of use.
-- **Basemap:** © OpenStreetMap contributors © CARTO (CartoDB Positron tiles).
+- **Basemap:** Esri World Topo tiles — Tiles © Esri, Sources: Esri, HERE,
+  Garmin, USGS, NPS, and others. See
+  <https://www.esri.com/en-us/legal/terms/full-master-agreement> for terms.
 
 > The runtime prints both attributions on every execution, and the map legend
 > embeds them, to satisfy the CC BY 4.0 license terms of the volcano dataset.

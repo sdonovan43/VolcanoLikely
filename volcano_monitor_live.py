@@ -276,7 +276,7 @@ LEGEND_HTML = """
     <span style="font-size: 10px; color: #666;">
         Volcano data: Smithsonian GVP (CC BY 4.0)<br>
         Thermal data: NASA LANCE FIRMS<br>
-        Basemap: &copy; OpenStreetMap contributors &copy; CARTO
+        Basemap: Esri World Topo &mdash; &copy; Esri and its data providers
     </span>
 </div>
 """
@@ -285,11 +285,22 @@ LEGEND_HTML = """
 def create_volcano_map(volcano_data):
     """Creates an interactive map of volcanic activity."""
     # tiles=None: folium's default OSM tiles are blocked (HTTP 403) for
-    # locally generated file:// HTML per OSM's tile usage policy. CartoDB
-    # Positron is free, keyless, and serves file:// origins; attribution
-    # is required and is carried by the tile layer + legend.
+    # locally generated file:// HTML per OSM's tile usage policy, and
+    # CARTO's keyless basemaps now return blank 1x1 placeholder tiles
+    # (an API key is required). Esri World Topo serves real tiles to
+    # file:// origins without a key; attribution is required and is
+    # carried by the tile layer + legend.
     m = folium.Map(location=[20, 0], zoom_start=2, tiles=None)
-    folium.TileLayer("CartoDB positron", control=False).add_to(m)
+    folium.TileLayer(
+        tiles=("https://server.arcgisonline.com/ArcGIS/rest/services/"
+               "World_Topo_Map/MapServer/tile/{z}/{y}/{x}"),
+        attr=("Tiles &copy; Esri &mdash; Sources: Esri, HERE, Garmin, "
+              "USGS, NPS, and others"),
+        control=False,
+        name="Esri World Topo",
+        max_native_zoom=19,  # World Topo tops out at z19
+        max_zoom=19,
+    ).add_to(m)
 
     for volcano in volcano_data:
         marker_color = COLOR_MAPPING.get(volcano["activity_level"], "gray")
