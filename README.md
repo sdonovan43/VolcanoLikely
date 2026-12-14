@@ -93,6 +93,16 @@
 - **Authentication:** free MAP_KEY (see below); requests are rate-limited to ~1/sec
   per NASA's API terms.
 
+### 3. Basemap Tiles (CartoDB Positron)
+
+- **Provider:** CARTO — free, keyless raster basemap (`basemaps.cartocdn.com`)
+- **Why not OpenStreetMap tiles:** OSM's volunteer tile servers return
+  **HTTP 403** for pages opened from local `file://` HTML, per their
+  [tile usage policy](https://operations.osmfoundation.org/policies/tiles/),
+  which leaves the map blank when the generated file is opened in a browser.
+- **Attribution (required):** © OpenStreetMap contributors © CARTO — carried
+  by the tile layer and repeated in the on-map legend.
+
 ---
 
 ## Installation
@@ -263,7 +273,7 @@ The script is designed to degrade gracefully rather than fail:
 ## Output
 
 - **`volcano_activity_map_live.html`** — self-contained interactive map:
-  - ~298 color-coded volcano markers (OpenStreetMap tiles)
+  - ~298 color-coded volcano markers (CartoDB Positron basemap)
   - Per-volcano popups: name, region, type, GVP number, activity level,
     last eruption year, and FIRMS hotspot count
   - Hover tooltips and a fixed on-map legend
@@ -304,6 +314,7 @@ VolcanoLikely/
 - **Thermal detections:** NASA FIRMS (Fire Information for Resource Management
   System), near-real-time VIIRS products — data courtesy of NASA LANCE FIRMS.
   See <https://firms.modaps.eosdis.nasa.gov/> for terms of use.
+- **Basemap:** © OpenStreetMap contributors © CARTO (CartoDB Positron tiles).
 
 > The runtime prints both attributions on every execution, and the map legend
 > embeds them, to satisfy the CC BY 4.0 license terms of the volcano dataset.

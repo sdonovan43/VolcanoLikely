@@ -275,7 +275,8 @@ LEGEND_HTML = """
     <hr style="margin: 8px 0 4px 0; border: none; border-top: 1px solid #ddd;">
     <span style="font-size: 10px; color: #666;">
         Volcano data: Smithsonian GVP (CC BY 4.0)<br>
-        Thermal data: NASA LANCE FIRMS
+        Thermal data: NASA LANCE FIRMS<br>
+        Basemap: &copy; OpenStreetMap contributors &copy; CARTO
     </span>
 </div>
 """
@@ -283,7 +284,12 @@ LEGEND_HTML = """
 
 def create_volcano_map(volcano_data):
     """Creates an interactive map of volcanic activity."""
-    m = folium.Map(location=[20, 0], zoom_start=2, tiles="OpenStreetMap")
+    # tiles=None: folium's default OSM tiles are blocked (HTTP 403) for
+    # locally generated file:// HTML per OSM's tile usage policy. CartoDB
+    # Positron is free, keyless, and serves file:// origins; attribution
+    # is required and is carried by the tile layer + legend.
+    m = folium.Map(location=[20, 0], zoom_start=2, tiles=None)
+    folium.TileLayer("CartoDB positron", control=False).add_to(m)
 
     for volcano in volcano_data:
         marker_color = COLOR_MAPPING.get(volcano["activity_level"], "gray")
